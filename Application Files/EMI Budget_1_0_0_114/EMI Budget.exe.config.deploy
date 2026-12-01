@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <configSections>
+    <sectionGroup name="userSettings" type="System.Configuration.UserSettingsGroup, System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+      <section name="EMI_Budget.My.MySettings" type="System.Configuration.ClientSettingsSection, System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" allowExeDefinition="MachineToLocalUser" requirePermission="false" />
+    </sectionGroup>
+  </configSections>
+  <system.diagnostics>
+    <sources>
+      <!-- This section defines the logging configuration for My.Application.Log -->
+      <source name="DefaultSource" switchName="DefaultSwitch">
+        <listeners>
+          <add name="FileLog" />
+          <add name="EventLog" />
+        </listeners>
+      </source>
+    </sources>
+    <switches>
+      <add name="DefaultSwitch" value="Information" />
+    </switches>
+    <sharedListeners>
+      <add name="FileLog" type="Microsoft.VisualBasic.Logging.FileLogTraceListener, Microsoft.VisualBasic, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" initializeData="FileLogWriter" />
+      <add name="EventLog" type="System.Diagnostics.EventLogTraceListener" initializeData="EMI Budget" />
+    </sharedListeners>
+  </system.diagnostics>
+  <appSettings>
+    <!-- Business Central Connection Type: DEV or PROD -->
+    <add key="BC_ConnectionType" value="PROD" />
+    <!-- Business Central Configuration (DEV) -->
+    <add key="BC_UsernameDev" value="ADMIN" />
+    <add key="BC_WebServiceKeyDev" value="nTUe8PxVU4cN5ER8BuIWPIcY8TH313tBTJyIg/Y2t9Y=" />
+    <add key="BC_BaseUrlODataDev" value="http://10.208.203.83:7048/BC270/ODataV4/Company('EDS%20Manufacturing%20Inc.')/" />
+    <add key="BC_BaseUrlSOAPDev" value="http://10.208.203.83:7047/BC270/WS/EDS%20Manufacturing%20Inc./Codeunit/" />
+    <add key="BC_BaseUrlAPIDev" value="http://10.208.203.83:7048/BC270/api/Acceltech/EMIBudget/v1.0/Companies(151e78f8-f328-f111-b6f5-00155d027a14)/" />
+    <!-- Business Central Configuration (PROD) -->
+    <add key="BC_Username" value="ADMIN" />
+    <add key="BC_WebServiceKey" value="USVBh+vYOLn9Lx6lKTp28rz1ItNZrz2huAp6BwdXquE=" />
+    <add key="BC_BaseUrlOData" value="http://10.59.1.36:7048/BC270/ODataV4/Company('EDS%20Manufaturing%20Inc.')/" />
+    <add key="BC_BaseUrlSOAP" value="http://10.59.1.36:7047/BC270/WS/EDS%20Manufacturing%20Inc./Codeunit/" />
+    <add key="BC_BaseUrlAPI" value="http://10.59.1.36:7048/BC270/api/Acceltech/EMIBudget/v1.0/Companies(151e78f8-f328-f111-b6f5-00155d027a14)/" />
+    <!-- Get Company ID here: http://10.59.1.36:7048/BC270/api/Acceltech/EMIBudget/v1.0/Companies/ -->
+    <add key="BC_WebServiceTimeout" value="120" />
+    <add key="ClientSettingsProvider.ServiceUri" value="" />
+  </appSettings>
+  <startup useLegacyV2RuntimeActivationPolicy="true">
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.2" />
+  </startup>
+  <system.serviceModel>
+    <bindings>
+      <basicHttpBinding>
+        <binding name="EMIBudgetFunctions_Binding" maxBufferSize="2147483647" maxReceivedMessageSize="2147483647" sendTimeout="00:10:00" receiveTimeout="00:10:00">
+          <readerQuotas maxDepth="2147483647" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647" />
+          <security mode="TransportCredentialOnly">
+            <transport clientCredentialType="Windows" />
+          </security>
+        </binding>
+      </basicHttpBinding>
+    </bindings>
+    <client>
+      <endpoint address="http://10.208.203.83:7047/BC270/WS/EDS%20Manufacturing%20Inc./Codeunit/EMIBudgetFunctions" binding="basicHttpBinding" bindingConfiguration="EMIBudgetFunctions_Binding" contract="EMIBudgetFunctions.EMIBudgetFunctions_Port" name="EMIBudgetFunctions_Port" />
+    </client>
+  </system.serviceModel>
+  <system.web>
+    <membership defaultProvider="ClientAuthenticationMembershipProvider">
+      <providers>
+        <add name="ClientAuthenticationMembershipProvider" type="System.Web.ClientServices.Providers.ClientFormsAuthenticationMembershipProvider, System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri="" />
+      </providers>
+    </membership>
+    <roleManager defaultProvider="ClientRoleProvider" enabled="true">
+      <providers>
+        <add name="ClientRoleProvider" type="System.Web.ClientServices.Providers.ClientRoleProvider, System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri="" cacheTimeout="86400" />
+      </providers>
+    </roleManager>
+  </system.web>
+  <userSettings>
+    <EMI_Budget.My.MySettings>
+      <setting name="BC_Username" serializeAs="String">
+        <value>admin</value>
+      </setting>
+      <setting name="BC_WebServiceKey" serializeAs="String">
+        <value>dKRsEfenYFsE9QYD6fH7oHMdzyCf4+YuBOVvlnnJmkQ=</value>
+      </setting>
+      <setting name="BC_BaseUrlOData" serializeAs="String">
+        <value>http://10.59.1.36:7048/BC270/ODataV4/Company('EDS%20Manufacturing%20Inc.')/</value>
+      </setting>
+      <setting name="BC_BaseUrlSOAP" serializeAs="String">
+        <value>http://10.59.1.36:7047/BC270/WS/EDS%20Manufacturing%20Inc./Codeunit/</value>
+      </setting>
+      <setting name="BC_BaseUrlAPI" serializeAs="String">
+        <value>http://10.59.1.36:7048/BC270/api/Acceltech/EMIBudget/v1.0/Companies(151e78f8-f328-f111-b6f5-00155d027a14)/</value>
+      </setting>
+      <setting name="BC_UseDeveloperSettings" serializeAs="String">
+        <value>False</value>
+      </setting>
+    </EMI_Budget.My.MySettings>
+  </userSettings>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.ReportViewer.DataVisualization" publicKeyToken="89845dcd8080cc91" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-12.0.0.0" newVersion="12.0.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.SqlServer.Types" publicKeyToken="89845dcd8080cc91" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-12.0.0.0" newVersion="12.0.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>
