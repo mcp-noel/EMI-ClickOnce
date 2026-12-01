@@ -14,7 +14,7 @@
     <framework targetVersion="4.7.2" profile="Full" supportedRuntime="4.0.30319" />
   </compatibleFrameworks>
   <dependency>
-    <dependentAssembly dependencyType="install" codebase="Application Files\EMI Budget_1_0_0_109\EMI Budget.exe.manifest" size="39669">
+    <dependentAssembly dependencyType="install" codebase="Application Files\EMI Budget_1_0_0_111\EMI Budget.exe.manifest" size="39669">
       <assemblyIdentity name="EMI Budget.exe" version="1.0.0.109" publicKeyToken="0000000000000000" language="en" processorArchitecture="x86" type="win32" />
       <hash>
         <dsig:Transforms>
